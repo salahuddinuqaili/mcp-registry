@@ -14,7 +14,8 @@
     "db:studio": "drizzle-kit studio",
     "db:seed": "tsx --env-file=.env src/db/seed.ts",
     "search:setup": "tsx --env-file=.env src/lib/meilisearch-setup.ts",
-    "search:sync": "tsx --env-file=.env src/db/sync-search.ts"
+    "search:sync": "tsx --env-file=.env src/db/sync-search.ts",
+    "db:backfill-configs": "tsx --env-file=.env src/db/backfill-configs.ts"
   },
   "dependencies": {
     "next": "^15.3",
