@@ -1,4 +1,4 @@
-export function SubmitPage() {
+export default function SubmitPage() {
   // TODO: Wire up form submission to API route
   return (
     <div className="mx-auto max-w-2xl">
@@ -76,5 +76,3 @@ export function SubmitPage() {
     </div>
   );
 }
-
-export { SubmitPage as default };

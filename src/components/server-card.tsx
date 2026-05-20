@@ -1,29 +1,70 @@
 import Link from "next/link";
 
 interface ServerCardProps {
-  id: string;
+  slug: string;
   name: string;
   description: string;
   category: string;
   installCommand: string;
+  author?: string | null;
+  githubStars?: number | null;
+  tags?: string[];
+  featured?: boolean;
 }
 
-export function ServerCard({ id, name, description, category, installCommand }: ServerCardProps) {
+export function ServerCard({
+  slug,
+  name,
+  description,
+  category,
+  installCommand,
+  author,
+  githubStars,
+  tags,
+  featured,
+}: ServerCardProps) {
   return (
     <Link
-      href={`/servers/${id}`}
+      href={`/servers/${slug}`}
       className="block rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-5 transition-colors hover:border-[var(--color-primary)]"
     >
       <div className="mb-2 flex items-center justify-between">
-        <h3 className="text-lg font-semibold">{name}</h3>
+        <div className="flex items-center gap-2">
+          <h3 className="text-lg font-semibold">{name}</h3>
+          {featured && (
+            <span className="rounded-full bg-[var(--color-accent)] px-2 py-0.5 text-xs text-white">
+              Featured
+            </span>
+          )}
+        </div>
         <span className="rounded-full bg-[var(--color-border)] px-2 py-0.5 text-xs text-[var(--color-text-muted)]">
           {category}
         </span>
       </div>
+      {author && <p className="mb-1 text-xs text-[var(--color-text-muted)]">by {author}</p>}
       <p className="mb-3 text-sm text-[var(--color-text-muted)]">{description}</p>
-      <code className="block rounded bg-[var(--color-background)] px-3 py-1.5 text-xs text-[var(--color-text-muted)]">
-        {installCommand}
-      </code>
+      <div className="flex items-center justify-between">
+        <code className="block rounded bg-[var(--color-background)] px-3 py-1.5 text-xs text-[var(--color-text-muted)]">
+          {installCommand}
+        </code>
+        {githubStars != null && githubStars > 0 && (
+          <span className="ml-2 shrink-0 text-xs text-[var(--color-text-muted)]">
+            {githubStars.toLocaleString()} stars
+          </span>
+        )}
+      </div>
+      {tags && tags.length > 0 && (
+        <div className="mt-3 flex flex-wrap gap-1">
+          {tags.map((tag) => (
+            <span
+              key={tag}
+              className="rounded bg-[var(--color-background)] px-2 py-0.5 text-xs text-[var(--color-text-muted)]"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+      )}
     </Link>
   );
 }

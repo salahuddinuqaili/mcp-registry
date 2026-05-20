@@ -1,29 +1,62 @@
 "use client";
 
-import { useState } from "react";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 
-const CATEGORIES = ["All", "Tools", "Resources", "Prompts", "Integrations"];
+interface Category {
+  name: string;
+  slug: string;
+  serverCount: number;
+}
 
-export function CategoryFilter() {
-  const [selected, setSelected] = useState("All");
+interface CategoryFilterProps {
+  categories: Category[];
+}
+
+export function CategoryFilter({ categories }: CategoryFilterProps) {
+  const searchParams = useSearchParams();
+  const selected = searchParams.get("category") ?? "";
+
+  function buildHref(slug: string) {
+    const params = new URLSearchParams(searchParams.toString());
+    if (slug) {
+      params.set("category", slug);
+    } else {
+      params.delete("category");
+    }
+    params.delete("page");
+    return `/servers?${params.toString()}`;
+  }
 
   return (
     <div>
       <h3 className="mb-3 text-sm font-semibold text-[var(--color-text-muted)]">Categories</h3>
       <ul className="space-y-1">
-        {CATEGORIES.map((category) => (
-          <li key={category}>
-            <button
-              type="button"
-              onClick={() => setSelected(category)}
-              className={`w-full rounded px-3 py-1.5 text-left text-sm transition-colors ${
-                selected === category
+        <li>
+          <Link
+            href={buildHref("")}
+            className={`block w-full rounded px-3 py-1.5 text-left text-sm transition-colors ${
+              !selected
+                ? "bg-[var(--color-primary)] text-white"
+                : "text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
+            }`}
+          >
+            All
+          </Link>
+        </li>
+        {categories.map((cat) => (
+          <li key={cat.slug}>
+            <Link
+              href={buildHref(cat.slug)}
+              className={`flex w-full items-center justify-between rounded px-3 py-1.5 text-left text-sm transition-colors ${
+                selected === cat.slug
                   ? "bg-[var(--color-primary)] text-white"
                   : "text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
               }`}
             >
-              {category}
-            </button>
+              <span>{cat.name}</span>
+              <span className="text-xs opacity-60">{cat.serverCount}</span>
+            </Link>
           </li>
         ))}
       </ul>

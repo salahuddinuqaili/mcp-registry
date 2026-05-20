@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description: "Discover and share Model Context Protocol servers",
 };
 
-export function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <body>
@@ -29,6 +29,12 @@ export function RootLayout({ children }: { children: React.ReactNode }) {
               >
                 Submit
               </Link>
+              <Link
+                href="/docs"
+                className="text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
+              >
+                API Docs
+              </Link>
             </div>
           </div>
         </nav>
@@ -37,5 +43,3 @@ export function RootLayout({ children }: { children: React.ReactNode }) {
     </html>
   );
 }
-
-export { RootLayout as default };

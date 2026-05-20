@@ -1,6 +1,20 @@
 import { SearchBar } from "@/components/search-bar";
+import { ServerCard } from "@/components/server-card";
+import { db } from "@/db";
+import { categories, servers } from "@/db/schema";
+import { and, eq } from "drizzle-orm";
+import Link from "next/link";
 
-export function HomePage() {
+export default async function HomePage() {
+  const [featuredServers, allCategories] = await Promise.all([
+    db
+      .select()
+      .from(servers)
+      .where(and(eq(servers.featured, true), eq(servers.status, "active")))
+      .limit(6),
+    db.select().from(categories).orderBy(categories.name),
+  ]);
+
   return (
     <div>
       <section className="py-16 text-center">
@@ -14,28 +28,49 @@ export function HomePage() {
       </section>
 
       <section className="py-12">
-        <h2 className="mb-6 text-2xl font-semibold">Featured Servers</h2>
+        <div className="mb-6 flex items-center justify-between">
+          <h2 className="text-2xl font-semibold">Featured Servers</h2>
+          <Link
+            href="/servers?featured=true"
+            className="text-sm text-[var(--color-primary)] hover:underline"
+          >
+            View all
+          </Link>
+        </div>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {/* TODO: Fetch and render featured servers */}
-          <p className="text-[var(--color-text-muted)]">Coming soon...</p>
+          {featuredServers.map((server) => (
+            <ServerCard
+              key={server.id}
+              slug={server.slug}
+              name={server.name}
+              description={server.description}
+              category={server.category}
+              installCommand={server.installCommand ?? ""}
+              author={server.author}
+              githubStars={server.githubStars}
+              featured={server.featured}
+            />
+          ))}
         </div>
       </section>
 
       <section className="py-12">
         <h2 className="mb-6 text-2xl font-semibold">Categories</h2>
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-          {["Tools", "Resources", "Prompts", "Integrations"].map((cat) => (
-            <div
-              key={cat}
-              className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-4 text-center"
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-4 lg:grid-cols-5">
+          {allCategories.map((cat) => (
+            <Link
+              key={cat.id}
+              href={`/servers?category=${cat.slug}`}
+              className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-4 text-center transition-colors hover:border-[var(--color-primary)]"
             >
-              {cat}
-            </div>
+              <p className="font-medium">{cat.name}</p>
+              {cat.description && (
+                <p className="mt-1 text-xs text-[var(--color-text-muted)]">{cat.description}</p>
+              )}
+            </Link>
           ))}
         </div>
       </section>
     </div>
   );
 }
-
-export { HomePage as default };

@@ -1,13 +1,17 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 export function SearchBar() {
   const [query, setQuery] = useState("");
+  const router = useRouter();
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    // TODO: Navigate to /servers?q={query} or trigger search
+    if (query.trim()) {
+      router.push(`/servers?q=${encodeURIComponent(query.trim())}`);
+    }
   }
 
   return (
