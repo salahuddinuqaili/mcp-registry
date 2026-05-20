@@ -1,5 +1,5 @@
-import { SearchBar } from "@/components/search-bar";
 import { CategoryFilter } from "@/components/category-filter";
+import { SearchBar } from "@/components/search-bar";
 import { ServerCard } from "@/components/server-card";
 
 const SAMPLE_SERVERS = [

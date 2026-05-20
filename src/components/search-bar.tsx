@@ -17,7 +17,10 @@ export function SearchBar() {
         fill="none"
         stroke="currentColor"
         viewBox="0 0 24 24"
+        aria-hidden="true"
+        role="img"
       >
+        <title>Search</title>
         <path
           strokeLinecap="round"
           strokeLinejoin="round"

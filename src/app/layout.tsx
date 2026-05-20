@@ -17,10 +17,16 @@ export function RootLayout({ children }: { children: React.ReactNode }) {
               MCP Registry
             </Link>
             <div className="flex gap-6">
-              <Link href="/servers" className="text-[var(--color-text-muted)] hover:text-[var(--color-text)]">
+              <Link
+                href="/servers"
+                className="text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
+              >
                 Browse
               </Link>
-              <Link href="/submit" className="text-[var(--color-text-muted)] hover:text-[var(--color-text)]">
+              <Link
+                href="/submit"
+                className="text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
+              >
                 Submit
               </Link>
             </div>
