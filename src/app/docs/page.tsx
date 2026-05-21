@@ -14,10 +14,19 @@ export default function DocsPage() {
       </p>
 
       <section className="mb-10">
-        <h2 className="mb-4 text-xl font-semibold">Base URL</h2>
+        <h2 className="mb-4 text-xl font-semibold">Base URL (v1)</h2>
         <code className="block rounded-lg bg-[var(--color-surface)] p-4 text-sm">
-          https://mcp-registry.example.com/api
+          https://mcp-registry.example.com/api/v1
         </code>
+        <p className="mt-3 text-sm text-[var(--color-text-muted)]">
+          The v1 API is rate-limited to 100 requests per minute per IP. Responses include
+          <code className="mx-1 rounded bg-[var(--color-surface)] px-1">X-RateLimit-Limit</code>
+          and
+          <code className="mx-1 rounded bg-[var(--color-surface)] px-1">X-RateLimit-Remaining</code>
+          headers. Legacy routes at{" "}
+          <code className="mx-1 rounded bg-[var(--color-surface)] px-1">/api/*</code> continue to
+          work but are not versioned.
+        </p>
       </section>
 
       <section className="mb-10">
@@ -26,7 +35,7 @@ export default function DocsPage() {
         <div className="space-y-8">
           <Endpoint
             method="GET"
-            path="/api/servers"
+            path="/api/v1/servers"
             description="List servers with optional filtering, sorting, and pagination."
             params={[
               {
@@ -59,7 +68,7 @@ export default function DocsPage() {
 
           <Endpoint
             method="GET"
-            path="/api/search"
+            path="/api/v1/search"
             description="Full-text search across servers powered by Meilisearch."
             params={[
               { name: "q", type: "string", description: "Search query (required)" },
@@ -99,7 +108,7 @@ export default function DocsPage() {
 
           <Endpoint
             method="GET"
-            path="/api/categories"
+            path="/api/v1/categories"
             description="List all categories with the count of servers in each."
             params={[]}
             example={`{
