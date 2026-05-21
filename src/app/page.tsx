@@ -51,6 +51,7 @@ export default async function HomePage() {
               featured={server.featured}
               status={server.status}
               downloadCount={server.downloadCount}
+              validatedAt={server.validatedAt}
             />
           ))}
         </div>

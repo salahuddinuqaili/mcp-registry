@@ -15,7 +15,8 @@
     "db:seed": "tsx --env-file=.env src/db/seed.ts",
     "search:setup": "tsx --env-file=.env src/lib/meilisearch-setup.ts",
     "search:sync": "tsx --env-file=.env src/db/sync-search.ts",
-    "db:backfill-configs": "tsx --env-file=.env src/db/backfill-configs.ts"
+    "db:backfill-configs": "tsx --env-file=.env src/db/backfill-configs.ts",
+    "validate:all": "tsx --env-file=.env src/lib/validation-scheduler.ts"
   },
   "dependencies": {
     "next": "^15.3",

@@ -125,6 +125,7 @@ export default async function ServersPage({
                 featured={server.featured}
                 status={server.status}
                 downloadCount={server.downloadCount}
+                validatedAt={"validatedAt" in server ? (server.validatedAt as Date | null) : null}
               />
             ))}
           </div>
