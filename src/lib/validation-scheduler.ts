@@ -1,4 +1,4 @@
-import { eq, isNotNull, or } from "drizzle-orm";
+import { and, eq, isNotNull, or } from "drizzle-orm";
 import { db } from "../db/index";
 import { servers } from "../db/schema";
 import { validateMcpServer } from "./mcp-validator";
@@ -7,8 +7,12 @@ async function validateAllServers() {
   const toValidate = await db
     .select()
     .from(servers)
-    .where(or(eq(servers.status, "active"), eq(servers.status, "validated")))
-    .where(isNotNull(servers.installCommand));
+    .where(
+      and(
+        or(eq(servers.status, "active"), eq(servers.status, "validated")),
+        isNotNull(servers.installCommand),
+      ),
+    );
 
   console.log(`Found ${toValidate.length} servers to validate...`);
 
