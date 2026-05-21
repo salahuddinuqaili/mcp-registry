@@ -1,18 +1,42 @@
 import { SearchBar } from "@/components/search-bar";
 import { ServerCard } from "@/components/server-card";
 import { db } from "@/db";
-import { categories, servers } from "@/db/schema";
-import { and, eq } from "drizzle-orm";
+import { categories, servers, stars } from "@/db/schema";
+import { and, count, desc, eq, gte, sql } from "drizzle-orm";
 import Link from "next/link";
 
 export default async function HomePage() {
-  const [featuredServers, allCategories] = await Promise.all([
+  const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
+
+  const [featuredServers, allCategories, trendingServers] = await Promise.all([
     db
       .select()
       .from(servers)
       .where(and(eq(servers.featured, true), eq(servers.status, "active")))
       .limit(6),
     db.select().from(categories).orderBy(categories.name),
+    db
+      .select({
+        id: servers.id,
+        slug: servers.slug,
+        name: servers.name,
+        description: servers.description,
+        category: servers.category,
+        installCommand: servers.installCommand,
+        author: servers.author,
+        githubStars: servers.githubStars,
+        featured: servers.featured,
+        status: servers.status,
+        downloadCount: servers.downloadCount,
+        validatedAt: servers.validatedAt,
+        starCount: count(stars.userId),
+      })
+      .from(servers)
+      .leftJoin(stars, and(eq(stars.serverId, servers.id), gte(stars.createdAt, sevenDaysAgo)))
+      .where(eq(servers.status, "active"))
+      .groupBy(servers.id)
+      .orderBy(desc(sql`count(${stars.userId})`), desc(servers.githubStars))
+      .limit(6),
   ]);
 
   return (
@@ -39,6 +63,36 @@ export default async function HomePage() {
         </div>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           {featuredServers.map((server) => (
+            <ServerCard
+              key={server.id}
+              slug={server.slug}
+              name={server.name}
+              description={server.description}
+              category={server.category}
+              installCommand={server.installCommand ?? ""}
+              author={server.author}
+              githubStars={server.githubStars}
+              featured={server.featured}
+              status={server.status}
+              downloadCount={server.downloadCount}
+              validatedAt={server.validatedAt}
+            />
+          ))}
+        </div>
+      </section>
+
+      <section className="py-12">
+        <div className="mb-6 flex items-center justify-between">
+          <h2 className="text-2xl font-semibold">Trending This Week</h2>
+          <Link
+            href="/servers/trending"
+            className="text-sm text-[var(--color-primary)] hover:underline"
+          >
+            View all
+          </Link>
+        </div>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {trendingServers.map((server) => (
             <ServerCard
               key={server.id}
               slug={server.slug}

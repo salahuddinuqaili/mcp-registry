@@ -67,3 +67,17 @@ export const serverTags = pgTable(
   },
   (t) => [primaryKey({ columns: [t.serverId, t.tagId] })],
 );
+
+export const stars = pgTable(
+  "stars",
+  {
+    userId: uuid("user_id")
+      .references(() => users.id)
+      .notNull(),
+    serverId: uuid("server_id")
+      .references(() => servers.id)
+      .notNull(),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.serverId] })],
+);
