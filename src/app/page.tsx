@@ -50,6 +50,7 @@ export default async function HomePage() {
               githubStars={server.githubStars}
               featured={server.featured}
               status={server.status}
+              downloadCount={server.downloadCount}
             />
           ))}
         </div>

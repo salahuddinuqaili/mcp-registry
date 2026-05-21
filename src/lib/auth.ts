@@ -4,38 +4,41 @@ import { eq } from "drizzle-orm";
 import NextAuth from "next-auth";
 import GitHub from "next-auth/providers/github";
 
+interface GitHubProfile {
+  id: number;
+  login: string;
+  name?: string;
+  avatar_url?: string;
+}
+
 export const { handlers, signIn, signOut, auth } = NextAuth({
   providers: [GitHub],
   callbacks: {
     async signIn({ profile }) {
-      if (!profile?.login) return false;
+      const gh = profile as GitHubProfile | undefined;
+      if (!gh?.login) return false;
+
+      const username = gh.login;
+      const githubId = String(gh.id);
+      const displayName = gh.name ?? gh.login;
+      const avatarUrl = gh.avatar_url ?? null;
 
       await db
         .insert(users)
-        .values({
-          githubId: String(profile.id),
-          username: profile.login,
-          displayName: (profile.name as string) ?? profile.login,
-          avatarUrl: profile.avatar_url as string,
-        })
+        .values({ githubId, username, displayName, avatarUrl })
         .onConflictDoUpdate({
           target: users.githubId,
-          set: {
-            username: profile.login,
-            displayName: (profile.name as string) ?? profile.login,
-            avatarUrl: profile.avatar_url as string,
-          },
+          set: { username, displayName, avatarUrl },
         });
 
       return true;
     },
     async session({ session }) {
-      if (session.user?.email) {
-        // Attach DB user id to session
+      if (session.user?.name) {
         const [dbUser] = await db
-          .select({ id: users.id, username: users.username })
+          .select({ id: users.id })
           .from(users)
-          .where(eq(users.username, session.user.name ?? ""))
+          .where(eq(users.username, session.user.name))
           .limit(1);
         if (dbUser) {
           session.user.id = dbUser.id;

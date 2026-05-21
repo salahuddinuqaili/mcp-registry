@@ -11,6 +11,7 @@ interface ServerCardProps {
   tags?: string[];
   featured?: boolean;
   status?: string;
+  downloadCount?: number;
 }
 
 export function ServerCard({
@@ -24,6 +25,7 @@ export function ServerCard({
   tags,
   featured,
   status,
+  downloadCount,
 }: ServerCardProps) {
   return (
     <Link
@@ -54,11 +56,14 @@ export function ServerCard({
         <code className="block rounded bg-[var(--color-background)] px-3 py-1.5 text-xs text-[var(--color-text-muted)]">
           {installCommand}
         </code>
-        {githubStars != null && githubStars > 0 && (
-          <span className="ml-2 shrink-0 text-xs text-[var(--color-text-muted)]">
-            {githubStars.toLocaleString()} stars
-          </span>
-        )}
+        <div className="ml-2 flex shrink-0 gap-3 text-xs text-[var(--color-text-muted)]">
+          {githubStars != null && githubStars > 0 && (
+            <span>{githubStars.toLocaleString()} stars</span>
+          )}
+          {downloadCount != null && downloadCount > 0 && (
+            <span>{downloadCount.toLocaleString()} installs</span>
+          )}
+        </div>
       </div>
       {tags && tags.length > 0 && (
         <div className="mt-3 flex flex-wrap gap-1">
