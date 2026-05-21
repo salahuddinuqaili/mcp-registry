@@ -1,3 +1,4 @@
+import { ConfigSnippets } from "@/components/config-snippets";
 import { CopyButton } from "@/components/copy-button";
 import { db } from "@/db";
 import { serverTags, servers, tags } from "@/db/schema";
@@ -86,6 +87,22 @@ export default async function ServerDetailPage({ params }: Props) {
             <CopyButton text={server.installCommand} />
           </div>
         </div>
+      )}
+
+      {server.configSnippets && (
+        <ConfigSnippets
+          snippets={
+            server.configSnippets as Record<
+              string,
+              {
+                client: string;
+                clientLabel: string;
+                config: Record<string, unknown>;
+                configPaths: Record<"macOS" | "windows" | "linux", string>;
+              }
+            >
+          }
+        />
       )}
 
       <div className="grid grid-cols-2 gap-6 mb-8">
