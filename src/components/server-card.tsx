@@ -10,6 +10,7 @@ interface ServerCardProps {
   githubStars?: number | null;
   tags?: string[];
   featured?: boolean;
+  status?: string;
 }
 
 export function ServerCard({
@@ -22,6 +23,7 @@ export function ServerCard({
   githubStars,
   tags,
   featured,
+  status,
 }: ServerCardProps) {
   return (
     <Link
@@ -31,6 +33,11 @@ export function ServerCard({
       <div className="mb-2 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <h3 className="text-lg font-semibold">{name}</h3>
+          {status === "validated" && (
+            <span className="rounded-full bg-green-700 px-2 py-0.5 text-xs text-white">
+              Validated
+            </span>
+          )}
           {featured && (
             <span className="rounded-full bg-[var(--color-accent)] px-2 py-0.5 text-xs text-white">
               Featured

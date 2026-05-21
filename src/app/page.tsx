@@ -49,6 +49,7 @@ export default async function HomePage() {
               author={server.author}
               githubStars={server.githubStars}
               featured={server.featured}
+              status={server.status}
             />
           ))}
         </div>

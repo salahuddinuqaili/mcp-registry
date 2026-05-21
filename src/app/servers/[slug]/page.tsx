@@ -1,5 +1,6 @@
 import { ConfigSnippets } from "@/components/config-snippets";
 import { CopyButton } from "@/components/copy-button";
+import { ServerCapabilities } from "@/components/server-capabilities";
 import { db } from "@/db";
 import { serverTags, servers, tags } from "@/db/schema";
 import { eq } from "drizzle-orm";
@@ -58,6 +59,11 @@ export default async function ServerDetailPage({ params }: Props) {
         <div>
           <div className="flex items-center gap-3">
             <h1 className="text-3xl font-bold">{server.name}</h1>
+            {server.status === "validated" && (
+              <span className="rounded-full bg-green-700 px-2 py-0.5 text-xs text-white">
+                Validated
+              </span>
+            )}
             {server.featured && (
               <span className="rounded-full bg-[var(--color-accent)] px-2 py-0.5 text-xs text-white">
                 Featured
@@ -89,7 +95,7 @@ export default async function ServerDetailPage({ params }: Props) {
         </div>
       )}
 
-      {server.configSnippets && (
+      {server.configSnippets != null && (
         <ConfigSnippets
           snippets={
             server.configSnippets as Record<
@@ -145,6 +151,10 @@ export default async function ServerDetailPage({ params }: Props) {
           </div>
         )}
       </div>
+
+      {server.capabilities != null && (
+        <ServerCapabilities capabilities={server.capabilities as Record<string, unknown>} />
+      )}
 
       {server.tags.length > 0 && (
         <div className="mb-8">

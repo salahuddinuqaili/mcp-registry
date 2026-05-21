@@ -55,6 +55,7 @@ async function getServers(params: SearchParams) {
         githubStars: number;
         tags: string[];
         featured: boolean;
+        status: string;
       }>,
       total: results.estimatedTotalHits ?? 0,
       page,
@@ -121,6 +122,7 @@ export default async function ServersPage({
                 githubStars={server.githubStars}
                 tags={"tags" in server ? (server.tags as string[]) : undefined}
                 featured={server.featured}
+                status={server.status}
               />
             ))}
           </div>
