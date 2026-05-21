@@ -1,3 +1,5 @@
+import { AuthButton } from "@/components/auth-button";
+import { auth } from "@/lib/auth";
 import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
@@ -7,7 +9,9 @@ export const metadata: Metadata = {
   description: "Discover and share Model Context Protocol servers",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const session = await auth();
+
   return (
     <html lang="en">
       <body>
@@ -16,7 +20,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Link href="/" className="text-xl font-bold text-[var(--color-primary)]">
               MCP Registry
             </Link>
-            <div className="flex gap-6">
+            <div className="flex items-center gap-6">
               <Link
                 href="/servers"
                 className="text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
@@ -35,6 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               >
                 API Docs
               </Link>
+              <AuthButton user={session?.user ?? null} />
             </div>
           </div>
         </nav>

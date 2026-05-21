@@ -56,6 +56,7 @@ async function getServers(params: SearchParams) {
         tags: string[];
         featured: boolean;
         status: string;
+        downloadCount: number;
       }>,
       total: results.estimatedTotalHits ?? 0,
       page,
@@ -123,6 +124,7 @@ export default async function ServersPage({
                 tags={"tags" in server ? (server.tags as string[]) : undefined}
                 featured={server.featured}
                 status={server.status}
+                downloadCount={server.downloadCount}
               />
             ))}
           </div>

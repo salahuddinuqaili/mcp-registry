@@ -1,5 +1,7 @@
 import { db } from "@/db";
 import { servers } from "@/db/schema";
+import { auth } from "@/lib/auth";
+import { generateConfigSnippets } from "@/lib/config-generator";
 import { and, count, eq, sql } from "drizzle-orm";
 import { NextResponse } from "next/server";
 
@@ -39,9 +41,58 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
+  const session = await auth();
+  if (!session?.user?.id) {
+    return NextResponse.json({ error: "Authentication required" }, { status: 401 });
+  }
+
   const body = await request.json();
-  return NextResponse.json(
-    { message: "Server submission not yet implemented", received: body },
-    { status: 201 },
-  );
+  const { name, description, repositoryUrl, installCommand, npmPackage, category } = body;
+
+  if (!name || !description || !category) {
+    return NextResponse.json(
+      { error: "name, description, and category are required" },
+      { status: 400 },
+    );
+  }
+
+  const slug = name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+  const existing = await db
+    .select({ id: servers.id })
+    .from(servers)
+    .where(eq(servers.slug, slug))
+    .limit(1);
+  if (existing.length > 0) {
+    return NextResponse.json({ error: "A server with this name already exists" }, { status: 409 });
+  }
+
+  const configSnippets = generateConfigSnippets({
+    name,
+    slug,
+    installCommand: installCommand || null,
+    npmPackage: npmPackage || null,
+  });
+
+  const [inserted] = await db
+    .insert(servers)
+    .values({
+      name,
+      slug,
+      description,
+      repositoryUrl: repositoryUrl || null,
+      installCommand: installCommand || null,
+      npmPackage: npmPackage || null,
+      category,
+      author: session.user.name ?? "Unknown",
+      status: "pending",
+      configSnippets: Object.keys(configSnippets).length > 0 ? configSnippets : null,
+      submittedBy: session.user.id,
+    })
+    .returning();
+
+  return NextResponse.json({ server: inserted }, { status: 201 });
 }

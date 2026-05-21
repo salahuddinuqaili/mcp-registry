@@ -10,6 +10,15 @@ import {
   varchar,
 } from "drizzle-orm/pg-core";
 
+export const users = pgTable("users", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  githubId: varchar("github_id", { length: 100 }).notNull().unique(),
+  username: varchar("username", { length: 255 }).notNull(),
+  displayName: varchar("display_name", { length: 255 }),
+  avatarUrl: text("avatar_url"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
 export const servers = pgTable("servers", {
   id: uuid("id").defaultRandom().primaryKey(),
   name: varchar("name", { length: 255 }).notNull(),
@@ -29,6 +38,7 @@ export const servers = pgTable("servers", {
   validatedAt: timestamp("validated_at"),
   downloadCount: integer("download_count").default(0).notNull(),
   configSnippets: jsonb("config_snippets"),
+  submittedBy: uuid("submitted_by").references(() => users.id),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });
@@ -57,12 +67,3 @@ export const serverTags = pgTable(
   },
   (t) => [primaryKey({ columns: [t.serverId, t.tagId] })],
 );
-
-export const users = pgTable("users", {
-  id: uuid("id").defaultRandom().primaryKey(),
-  githubId: varchar("github_id", { length: 100 }).notNull().unique(),
-  username: varchar("username", { length: 255 }).notNull(),
-  displayName: varchar("display_name", { length: 255 }),
-  avatarUrl: text("avatar_url"),
-  createdAt: timestamp("created_at").defaultNow().notNull(),
-});

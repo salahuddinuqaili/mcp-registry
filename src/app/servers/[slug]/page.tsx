@@ -1,5 +1,5 @@
 import { ConfigSnippets } from "@/components/config-snippets";
-import { CopyButton } from "@/components/copy-button";
+import { InstallButton } from "@/components/install-button";
 import { ServerCapabilities } from "@/components/server-capabilities";
 import { db } from "@/db";
 import { serverTags, servers, tags } from "@/db/schema";
@@ -74,11 +74,14 @@ export default async function ServerDetailPage({ params }: Props) {
             <p className="mt-1 text-[var(--color-text-muted)]">by {server.author}</p>
           )}
         </div>
-        {server.githubStars != null && server.githubStars > 0 && (
-          <span className="text-sm text-[var(--color-text-muted)]">
-            {server.githubStars.toLocaleString()} stars
-          </span>
-        )}
+        <div className="flex items-center gap-4 text-sm text-[var(--color-text-muted)]">
+          {server.githubStars != null && server.githubStars > 0 && (
+            <span>{server.githubStars.toLocaleString()} stars</span>
+          )}
+          {server.downloadCount > 0 && (
+            <span>{server.downloadCount.toLocaleString()} installs</span>
+          )}
+        </div>
       </div>
 
       <p className="mb-8 text-lg text-[var(--color-text-muted)]">{server.description}</p>
@@ -90,7 +93,7 @@ export default async function ServerDetailPage({ params }: Props) {
           </h2>
           <div className="flex items-center justify-between rounded-lg bg-[var(--color-surface)] p-4">
             <code className="text-sm">{server.installCommand}</code>
-            <CopyButton text={server.installCommand} />
+            <InstallButton slug={server.slug} installCommand={server.installCommand} />
           </div>
         </div>
       )}
