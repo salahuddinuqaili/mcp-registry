@@ -2,7 +2,8 @@ services:
   postgres:
     image: postgres:17
     ports:
-      - "5432:5432"
+      # Remapped to host 5433 to avoid colliding with ariadne-postgres on 5432; loopback-only.
+      - "127.0.0.1:5433:5432"
     environment:
       POSTGRES_USER: mcpregistry
       POSTGRES_PASSWORD: mcpregistry
@@ -13,7 +14,7 @@ services:
   meilisearch:
     image: getmeili/meilisearch:latest
     ports:
-      - "7700:7700"
+      - "127.0.0.1:7700:7700"
     environment:
       MEILI_MASTER_KEY: mcp-registry-dev-key
     volumes:
