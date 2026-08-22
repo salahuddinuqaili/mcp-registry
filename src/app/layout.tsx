@@ -28,6 +28,18 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 Browse
               </Link>
               <Link
+                href="/servers/trending"
+                className="text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
+              >
+                Trending
+              </Link>
+              <Link
+                href="/servers/new"
+                className="text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
+              >
+                New
+              </Link>
+              <Link
                 href="/submit"
                 className="text-[var(--color-text-muted)] hover:text-[var(--color-text)]"
               >

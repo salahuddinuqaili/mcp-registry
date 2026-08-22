@@ -2,6 +2,7 @@ import { db } from "@/db";
 import { servers } from "@/db/schema";
 import { auth } from "@/lib/auth";
 import { generateConfigSnippets } from "@/lib/config-generator";
+import { isVisible } from "@/lib/server-visibility";
 import { and, count, eq, sql } from "drizzle-orm";
 import { NextResponse } from "next/server";
 
@@ -14,7 +15,7 @@ export async function GET(request: Request) {
   const sort = searchParams.get("sort") ?? "githubStars";
   const offset = (page - 1) * limit;
 
-  const conditions = [eq(servers.status, "active")];
+  const conditions = [isVisible()];
   if (category) conditions.push(eq(servers.category, category));
   if (featured === "true") conditions.push(eq(servers.featured, true));
 

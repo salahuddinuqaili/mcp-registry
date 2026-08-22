@@ -1,9 +1,11 @@
 import { ConfigSnippets } from "@/components/config-snippets";
 import { InstallButton } from "@/components/install-button";
 import { ServerCapabilities } from "@/components/server-capabilities";
+import { StarButton } from "@/components/star-button";
 import { db } from "@/db";
-import { serverTags, servers, tags } from "@/db/schema";
-import { eq } from "drizzle-orm";
+import { serverTags, servers, stars, tags, users } from "@/db/schema";
+import { auth } from "@/lib/auth";
+import { and, count, eq } from "drizzle-orm";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -46,6 +48,29 @@ export default async function ServerDetailPage({ params }: Props) {
   const server = await getServer(slug);
   if (!server) notFound();
 
+  const session = await auth();
+  const [{ starCount }] = await db
+    .select({ starCount: count() })
+    .from(stars)
+    .where(eq(stars.serverId, server.id));
+
+  let userStarred = false;
+  if (session?.user?.name) {
+    const [dbUser] = await db
+      .select({ id: users.id })
+      .from(users)
+      .where(eq(users.username, session.user.name))
+      .limit(1);
+    if (dbUser) {
+      const [existing] = await db
+        .select({ userId: stars.userId })
+        .from(stars)
+        .where(and(eq(stars.userId, dbUser.id), eq(stars.serverId, server.id)))
+        .limit(1);
+      userStarred = !!existing;
+    }
+  }
+
   return (
     <div className="mx-auto max-w-3xl">
       <Link
@@ -76,11 +101,17 @@ export default async function ServerDetailPage({ params }: Props) {
         </div>
         <div className="flex items-center gap-4 text-sm text-[var(--color-text-muted)]">
           {server.githubStars != null && server.githubStars > 0 && (
-            <span>{server.githubStars.toLocaleString()} stars</span>
+            <span>{server.githubStars.toLocaleString()} gh stars</span>
           )}
           {server.downloadCount > 0 && (
             <span>{server.downloadCount.toLocaleString()} installs</span>
           )}
+          <StarButton
+            slug={server.slug}
+            initialStarCount={starCount}
+            initialStarred={userStarred}
+            isAuthenticated={!!session?.user}
+          />
         </div>
       </div>
 
