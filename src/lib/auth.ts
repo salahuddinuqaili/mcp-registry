@@ -12,6 +12,10 @@ interface GitHubProfile {
 }
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
+  // Self-hosted deployments are not behind Vercel's host verification, so Auth.js
+  // rejects every request with UntrustedHost unless the host is trusted explicitly.
+  // Only dev mode trusts it implicitly, which is why this surfaces under `pnpm start`.
+  trustHost: true,
   providers: [GitHub],
   callbacks: {
     async signIn({ profile }) {
