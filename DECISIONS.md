@@ -14,3 +14,9 @@ Self-hosted, no vendor lock-in, free. Provides typo-tolerant instant search with
 
 ## 005 — TypeScript throughout
 The MCP ecosystem is TypeScript-first. The official SDK (@modelcontextprotocol/sdk) is TypeScript. Using the same language ensures seamless integration for server validation and manifest parsing.
+
+## 006 — Single source of truth for "publicly listed"
+Validation promotes a server from `active` to `validated`, but ten listing queries filtered on `active` alone, hiding validated servers site-wide. `src/lib/server-visibility.ts` now defines the status set once for both Drizzle and Meilisearch. Rejected: adding `validated` to each filter inline, which would drift again on the next status.
+
+## 007 — Pin the Meilisearch image, trust the host in Auth.js
+`getmeili/meilisearch:latest` refused to open a database written by an older engine, so the tag is pinned to `v1.53.1`. Auth.js v5 rejects all requests with `UntrustedHost` outside dev unless `trustHost` is set — required for any self-hosted deployment.

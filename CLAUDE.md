@@ -73,6 +73,7 @@ src/
     ├── meilisearch.ts           # Search client
     ├── meilisearch-setup.ts     # Index configuration
     ├── rate-limit.ts            # In-memory rate limiter (100 req/min)
+    ├── server-visibility.ts     # Which statuses count as publicly listed
     └── validation-scheduler.ts  # Batch re-validation script
 ```
 
@@ -88,6 +89,9 @@ src/
 ## Database
 
 - All schema changes go through `src/db/schema.ts` — no raw SQL
+- Listing queries must use `isVisible()` / `VISIBLE_STATUS_FILTER` from
+  `src/lib/server-visibility.ts`, never a bare `status = "active"` — validation
+  promotes a server to `validated`, and a bare filter would hide it site-wide
 - After schema edits: `pnpm db:push` to sync
 - DB client in `src/db/index.ts` uses `postgres` (postgres.js), not `pg`
 - Tables: `users`, `servers` (UUID PK, submittedBy FK), `categories`, `tags`, `serverTags` (join), `stars` (join)
