@@ -25,7 +25,9 @@ Every item below was exercised against a running instance, not inferred from the
 | Auth gating | Unauthenticated `POST /api/servers` and `/star` both return `401`; `/dashboard` 307s to sign-in. |
 | GitHub OAuth wiring | Sign-in 302s to `github.com/login/oauth/authorize` with correct scopes, callback URI, and PKCE (S256). |
 | RSS feed | `/api/feed` returns 50 items as `application/rss+xml`. |
-| Build | `pnpm build` succeeds — 22 routes, TypeScript strict, Biome clean across 47 files. |
+| Build | `pnpm build` succeeds — 22 routes, TypeScript strict, Biome clean across 48 files. |
+| Production start | `pnpm start` serves every page and API route, including the auth endpoints. |
+| Clean-clone setup | Cloned to an empty directory against an empty database, the README sequence below runs start to finish: 6 tables created, 85 servers seeded, 85 config snippets generated. |
 
 ## Limitations
 
