@@ -19,25 +19,26 @@
     "validate:all": "tsx --env-file=.env src/lib/validation-scheduler.ts"
   },
   "dependencies": {
-    "next": "^15.3",
-    "react": "^19.1",
-    "react-dom": "^19.1",
-    "drizzle-orm": "^0.44",
-    "postgres": "^3.4",
     "@modelcontextprotocol/sdk": "^1.12",
+    "drizzle-orm": "^0.44",
     "meilisearch": "^0.48",
-    "next-auth": "5.0.0-beta.31"
+    "next": "^15.3",
+    "next-auth": "5.0.0-beta.31",
+    "postgres": "^3.4",
+    "react": "^19.1",
+    "react-dom": "^19.1"
   },
   "devDependencies": {
-    "typescript": "^5.8",
+    "@biomejs/biome": "^1.9",
+    "@tailwindcss/postcss": "^4.1",
+    "@types/node": "^22",
     "@types/react": "^19.1",
     "@types/react-dom": "^19.1",
-    "@types/node": "^22",
-    "@biomejs/biome": "^1.9",
-    "vitest": "^3.1",
     "drizzle-kit": "^0.31",
+    "postcss": "^8.5",
     "tailwindcss": "^4.1",
-    "@tailwindcss/postcss": "^4.1",
-    "postcss": "^8.5"
+    "tsx": "^4.22.3",
+    "typescript": "^5.8",
+    "vitest": "^3.1"
   }
 }
