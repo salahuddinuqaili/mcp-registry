@@ -54,6 +54,9 @@ async function syncToMeilisearch() {
 
   await searchClient.waitForTask(response.taskUid);
   console.log("Search index synced successfully.");
+
+  // postgres.js keeps its pool open, so the process would hang here without this.
+  process.exit(0);
 }
 
 syncToMeilisearch().catch((err) => {
