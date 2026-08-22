@@ -1,6 +1,7 @@
 import { ServerCard } from "@/components/server-card";
 import { db } from "@/db";
 import { servers, stars } from "@/db/schema";
+import { isVisible } from "@/lib/server-visibility";
 import { and, count, desc, eq, gte, sql } from "drizzle-orm";
 import type { Metadata } from "next";
 
@@ -30,7 +31,7 @@ export default async function TrendingServersPage() {
     })
     .from(servers)
     .leftJoin(stars, and(eq(stars.serverId, servers.id), gte(stars.createdAt, sevenDaysAgo)))
-    .where(eq(servers.status, "active"))
+    .where(isVisible())
     .groupBy(servers.id)
     .orderBy(desc(sql`count(${stars.userId})`), desc(servers.githubStars))
     .limit(50);

@@ -1,4 +1,5 @@
 import { SERVERS_INDEX, searchClient } from "@/lib/meilisearch";
+import { VISIBLE_STATUS_FILTER } from "@/lib/server-visibility";
 import { NextResponse } from "next/server";
 
 export async function GET(request: Request) {
@@ -10,7 +11,7 @@ export async function GET(request: Request) {
 
   const filter: string[] = [];
   if (category) filter.push(`category = "${category}"`);
-  filter.push('status = "active"');
+  filter.push(VISIBLE_STATUS_FILTER);
 
   const index = searchClient.index(SERVERS_INDEX);
   const results = await index.search(q, {

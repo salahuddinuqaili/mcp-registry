@@ -2,6 +2,7 @@ import { SearchBar } from "@/components/search-bar";
 import { ServerCard } from "@/components/server-card";
 import { db } from "@/db";
 import { categories, servers, stars } from "@/db/schema";
+import { isVisible } from "@/lib/server-visibility";
 import { and, count, desc, eq, gte, sql } from "drizzle-orm";
 import Link from "next/link";
 
@@ -12,7 +13,7 @@ export default async function HomePage() {
     db
       .select()
       .from(servers)
-      .where(and(eq(servers.featured, true), eq(servers.status, "active")))
+      .where(and(eq(servers.featured, true), isVisible()))
       .limit(6),
     db.select().from(categories).orderBy(categories.name),
     db
@@ -33,7 +34,7 @@ export default async function HomePage() {
       })
       .from(servers)
       .leftJoin(stars, and(eq(stars.serverId, servers.id), gte(stars.createdAt, sevenDaysAgo)))
-      .where(eq(servers.status, "active"))
+      .where(isVisible())
       .groupBy(servers.id)
       .orderBy(desc(sql`count(${stars.userId})`), desc(servers.githubStars))
       .limit(6),

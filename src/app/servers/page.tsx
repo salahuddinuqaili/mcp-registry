@@ -5,6 +5,7 @@ import { ServerCard } from "@/components/server-card";
 import { db } from "@/db";
 import { categories, servers } from "@/db/schema";
 import { SERVERS_INDEX, searchClient } from "@/lib/meilisearch";
+import { VISIBLE_STATUS_FILTER, isVisible } from "@/lib/server-visibility";
 import { and, count, eq, sql } from "drizzle-orm";
 import { Suspense } from "react";
 
@@ -38,7 +39,7 @@ async function getServers(params: SearchParams) {
 
   // Use Meilisearch for text queries
   if (params.q) {
-    const filter: string[] = ['status = "active"'];
+    const filter: string[] = [VISIBLE_STATUS_FILTER];
     if (params.category) filter.push(`category = "${params.category}"`);
 
     const index = searchClient.index(SERVERS_INDEX);
@@ -65,7 +66,7 @@ async function getServers(params: SearchParams) {
   }
 
   // Use DB for browsing
-  const conditions = [eq(servers.status, "active")];
+  const conditions = [isVisible()];
   if (params.category) conditions.push(eq(servers.category, params.category));
   if (params.featured === "true") conditions.push(eq(servers.featured, true));
 

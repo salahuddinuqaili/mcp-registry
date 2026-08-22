@@ -1,7 +1,8 @@
 import { ServerCard } from "@/components/server-card";
 import { db } from "@/db";
 import { servers } from "@/db/schema";
-import { desc, eq } from "drizzle-orm";
+import { isVisible } from "@/lib/server-visibility";
+import { desc } from "drizzle-orm";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -13,7 +14,7 @@ export default async function NewServersPage() {
   const newServers = await db
     .select()
     .from(servers)
-    .where(eq(servers.status, "active"))
+    .where(isVisible())
     .orderBy(desc(servers.createdAt))
     .limit(50);
 

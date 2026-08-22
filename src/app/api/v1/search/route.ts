@@ -1,5 +1,6 @@
 import { SERVERS_INDEX, searchClient } from "@/lib/meilisearch";
 import { checkRateLimit } from "@/lib/rate-limit";
+import { VISIBLE_STATUS_FILTER } from "@/lib/server-visibility";
 import { NextResponse } from "next/server";
 
 export async function GET(request: Request) {
@@ -12,7 +13,7 @@ export async function GET(request: Request) {
   const page = Math.max(1, Number(searchParams.get("page") ?? 1));
   const limit = Math.min(50, Math.max(1, Number(searchParams.get("limit") ?? 20)));
 
-  const filter: string[] = ['status = "active"'];
+  const filter: string[] = [VISIBLE_STATUS_FILTER];
   if (category) filter.push(`category = "${category}"`);
 
   const index = searchClient.index(SERVERS_INDEX);

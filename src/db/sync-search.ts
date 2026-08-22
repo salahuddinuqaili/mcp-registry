@@ -1,12 +1,12 @@
-import { eq } from "drizzle-orm";
 import { SERVERS_INDEX, searchClient } from "../lib/meilisearch";
+import { isVisible } from "../lib/server-visibility";
 import { db } from "./index";
 import { categories, serverTags, servers, tags } from "./schema";
 
 async function syncToMeilisearch() {
   console.log("Fetching servers from PostgreSQL...");
 
-  const allServers = await db.select().from(servers).where(eq(servers.status, "active"));
+  const allServers = await db.select().from(servers).where(isVisible());
 
   const allCategories = await db.select().from(categories);
   const categoryMap = new Map(allCategories.map((c) => [c.slug, c.name]));
